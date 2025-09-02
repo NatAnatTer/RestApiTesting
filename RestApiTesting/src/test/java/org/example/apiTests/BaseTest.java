@@ -1,12 +1,15 @@
 package org.example.apiTests;
 
 import io.restassured.RestAssured;
-import org.testng.annotations.BeforeMethod;
+import org.example.util.ParseDataUtil;
+import org.testng.annotations.BeforeTest;
 
 public abstract class BaseTest {
-    @BeforeMethod
+    protected BaseTest() {
+    }
+
+    @BeforeTest
     public void setup() {
-        RestAssured.baseURI = "";
-        RestAssured.port = 443;
+        RestAssured.baseURI = ParseDataUtil.getConfigTestObject().getUri();
     }
 }
