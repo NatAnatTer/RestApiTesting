@@ -11,7 +11,7 @@ import static io.restassured.RestAssured.given;
 public class Specifications {
     private static final Logger logger = LoggerUtil.getLogger(RandomGenerator.class);
     public static ValidatableResponse requestSpecificationGet(String endpoint, int statusCode, ContentType contentType) {
-        logger.info("");
+        logger.info("Отправляем Get запрос");
         return
                 given()
                         .log()
@@ -24,6 +24,7 @@ public class Specifications {
     }
 
     public static ValidatableResponse requestSpecificationPost(String endpoint, int statusCode, ContentType contentType, String requestBody) {
+        logger.info("Отправляем POST запрос");
         return given()
                 .log()
                 .all()

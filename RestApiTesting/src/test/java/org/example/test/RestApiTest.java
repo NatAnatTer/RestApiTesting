@@ -12,15 +12,17 @@ import org.example.specification.Specifications;
 import org.example.util.LoggerUtil;
 import org.example.util.ParseDataUtil;
 import org.example.util.PostUtil;
+import org.example.util.TestInvokedMethodListenerUtil;
 import org.slf4j.Logger;
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
+import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
 import java.util.List;
 
 import static org.hamcrest.Matchers.*;
-
+@Listeners(TestInvokedMethodListenerUtil.class)
 @Test
 public class RestApiTest extends BaseTest {
     private static final Logger logger = LoggerUtil.getLogger(RestApiTest.class);
@@ -65,9 +67,17 @@ public class RestApiTest extends BaseTest {
     }
 
     @Test(dataProvider = "postGenerated")
-    public void testPostUser(PostModel postModel) throws JsonProcessingException {
+    public void testPOSTUser(PostModel postModel)  {
         logger.info("Шаг 4. Проверка создания пользователя");
-        String requestBody = objectMapper.writeValueAsString(postModel);
+        String requestBody = null;
+        try {
+            logger.info("Создание JSON объекта для отправки");
+            requestBody = objectMapper.writeValueAsString(postModel);
+        }catch (JsonProcessingException e){
+            logger.error("Ошибка при создании JSON объекта PostModel: %s%n", e);
+            System.out.printf("Ошибка при создании JSON объекта PostModel: %s%n", e);
+        }
+        logger.info("Сравниваем объект который был отправлен и который вернулся в ответ");
         Specifications.requestSpecificationPost(Endpoints.POSTS_ENDPOINTS.getDescription(), HttpStatus.SC_CREATED, ContentType.JSON, requestBody)
                 .body("userId", equalTo(postModel.getUserId()))
                 .body("title", equalTo(postModel.getTitle()))
@@ -84,6 +94,7 @@ public class RestApiTest extends BaseTest {
                 .jsonPath()
                 .getList("", UserModel.class);
         UserModel userTest = ParseDataUtil.getConfigTestObject().getUserModel();
+        logger.info("Проверка: полученный список создержит тестовый объект");
         Assert.assertTrue(listUsers.contains(userTest));
     }
 
@@ -94,6 +105,7 @@ public class RestApiTest extends BaseTest {
                 .extract()
                 .as(UserModel.class);
         UserModel userTest = ParseDataUtil.getConfigTestObject().getUserModel();
+        logger.info("Проверка: запрос вернул тестового вполльзователя");
         Assert.assertEquals(userTest, user);
     }
 }
