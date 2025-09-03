@@ -1,4 +1,4 @@
-package org.example.objects;
+package org.example.object;
 
 import lombok.AllArgsConstructor;
 import lombok.Getter;
@@ -14,7 +14,6 @@ import java.util.List;
 @NoArgsConstructor
 public class ConfigTestObject {
     private String url;
-    private int successStatus;
     private List<PostIdsDetail> postIdsDetail;
     private UserModel userModel;
 }

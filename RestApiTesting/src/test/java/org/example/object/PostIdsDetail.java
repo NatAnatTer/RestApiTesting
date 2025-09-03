@@ -1,4 +1,4 @@
-package org.example.objects;
+package org.example.object;
 
 import lombok.*;
 import org.example.model.PostModel;

@@ -1,4 +1,4 @@
-package org.example.apiTests;
+package org.example.test;
 
 import io.restassured.RestAssured;
 import org.example.util.ParseDataUtil;

@@ -8,6 +8,6 @@ import lombok.*;
 @NoArgsConstructor
 @EqualsAndHashCode
 public class GeoLocation {
-   private float lat;
+    private float lat;
     private float lng;
 }

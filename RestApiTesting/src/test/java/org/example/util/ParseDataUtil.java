@@ -1,7 +1,7 @@
 package org.example.util;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
-import org.example.objects.ConfigTestObject;
+import org.example.object.ConfigTestObject;
 import org.slf4j.Logger;
 
 import java.io.File;
@@ -17,7 +17,7 @@ public class ParseDataUtil {
             configTestObject = parseFile(fileTest, ConfigTestObject.class);
             logger.info("Чтение тестового файла");
         } catch (IOException e) {
-            logger.error("Файл не прочитан, ошибка: " + e);
+            logger.error(String.format("Файл не прочитан, ошибка: %s", e));
             throw new RuntimeException(e);
         }
     }

@@ -1,0 +1,37 @@
+package org.example.specification;
+
+import io.restassured.http.ContentType;
+import io.restassured.response.ValidatableResponse;
+import org.example.util.LoggerUtil;
+import org.example.util.RandomGenerator;
+import org.slf4j.Logger;
+
+import static io.restassured.RestAssured.given;
+
+public class Specifications {
+    private static final Logger logger = LoggerUtil.getLogger(RandomGenerator.class);
+    public static ValidatableResponse requestSpecificationGet(String endpoint, int statusCode, ContentType contentType) {
+        logger.info("");
+        return
+                given()
+                        .log()
+                        .all()
+                        .when()
+                        .get(endpoint)
+                        .then()
+                        .statusCode(statusCode)
+                        .contentType(contentType);
+    }
+
+    public static ValidatableResponse requestSpecificationPost(String endpoint, int statusCode, ContentType contentType, String requestBody) {
+        return given()
+                .log()
+                .all()
+                .contentType(contentType)
+                .body(requestBody)
+                .when()
+                .post(endpoint)
+                .then()
+                .statusCode(statusCode);
+    }
+}
