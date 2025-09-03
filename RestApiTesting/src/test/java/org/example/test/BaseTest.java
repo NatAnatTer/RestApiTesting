@@ -7,7 +7,7 @@ import org.slf4j.Logger;
 import org.testng.annotations.BeforeTest;
 
 public abstract class BaseTest {
-    private static final Logger logger = LoggerUtil.getLogger(RestApiTest.class);
+    private static final Logger logger = LoggerUtil.getLogger(BaseTest.class);
 
     protected BaseTest() {
     }
