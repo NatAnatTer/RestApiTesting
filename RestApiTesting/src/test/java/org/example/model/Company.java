@@ -1,4 +1,14 @@
 package org.example.model;
 
-public record Company(String name, String catchPhrase, String bs) {
+import lombok.*;
+
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@EqualsAndHashCode
+public class Company {
+    private String name;
+    private String catchPhrase;
+    private String bs;
 }

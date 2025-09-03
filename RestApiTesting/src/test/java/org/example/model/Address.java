@@ -1,18 +1,16 @@
 package org.example.model;
 
-import lombok.AllArgsConstructor;
-import lombok.Getter;
-import lombok.NoArgsConstructor;
-import lombok.Setter;
+import lombok.*;
 
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
+@EqualsAndHashCode
 public class Address {
     private String street;
     private String suite;
     private String city;
-    private int zipcode;
+    private String zipcode;
     private GeoLocation geo;
 }

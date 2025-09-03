@@ -10,6 +10,6 @@ public abstract class BaseTest {
 
     @BeforeTest
     public void setup() {
-        RestAssured.baseURI = ParseDataUtil.getConfigTestObject().getUri();
+        RestAssured.baseURI = ParseDataUtil.getConfigTestObject().getUrl();
     }
 }

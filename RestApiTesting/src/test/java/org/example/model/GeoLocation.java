@@ -1,4 +1,13 @@
 package org.example.model;
 
-public record GeoLocation(double lat, double lng) {
+import lombok.*;
+
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@EqualsAndHashCode
+public class GeoLocation {
+   private float lat;
+    private float lng;
 }

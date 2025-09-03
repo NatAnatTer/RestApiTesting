@@ -1,15 +1,20 @@
 package org.example.specifications;
 
+import io.restassured.builder.RequestSpecBuilder;
+import io.restassured.specification.RequestSpecification;
+import org.example.util.ParseDataUtil;
+
+import static io.restassured.http.ContentType.JSON;
+
 public class Specifications {
 
-//    public static RequestSpecification requestSpecification() {
-//        return new RequestSpecBuilder()
-//                .setBaseUri("https://reqres.in/")
-//                .setRelaxedHTTPSValidation()
-//                .setContentType(JSON)
-//                .setAccept(JSON)
-//                .build();
-//    }
+    public static RequestSpecification requestSpecification() {
+        return new RequestSpecBuilder()
+                .setBaseUri(ParseDataUtil.getConfigTestObject().getUrl())
+                .setContentType(JSON)
+                .setAccept(JSON)
+                .build();
+    }
 //
 //    public static ResponseSpecification responseSpecificationScOk() {
 //        return new ResponseSpecBuilder()

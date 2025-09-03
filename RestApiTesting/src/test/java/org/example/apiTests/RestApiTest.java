@@ -1,10 +1,13 @@
 package org.example.apiTests;
 
 import io.restassured.http.ContentType;
+import org.apache.http.HttpStatus;
 import org.example.model.UserModel;
 import org.example.objects.Endpoints;
 import org.example.objects.PostIdsDetail;
 import org.example.util.ParseDataUtil;
+import org.testng.Assert;
+import org.testng.annotations.DataProvider;
 import org.testng.annotations.Test;
 
 import java.util.List;
@@ -22,7 +25,7 @@ public class RestApiTest extends BaseTest {
                 .when()
                 .get(Endpoints.POSTS_ENDPOINTS.getDescription())
                 .then()
-                .statusCode(ParseDataUtil.getConfigTestObject().getSuccessStatus())
+                .statusCode(HttpStatus.SC_OK)
                 .contentType(ContentType.JSON)
                 // .body("size()", greaterThan(0))
                 .extract()
@@ -34,18 +37,31 @@ public class RestApiTest extends BaseTest {
         }
     }
 
-    @Test
-    public void testGetPostById() {
+    @DataProvider(name = "posts")
+    public Object[][] getData() {
+        //logger.info("Получаем массив объектов Person для запуска тестов");
         List<PostIdsDetail> listPostData = ParseDataUtil.getConfigTestObject().getPostIdsDetail();
-        for (PostIdsDetail p : listPostData) {
+        int lengthArray = listPostData.size();
+        Object[][] data = new Object[lengthArray][1];
+        for (int i = 0; i < lengthArray; i++) {
+            int j = 0;
+            data[i][j] = listPostData.get(i);
+        }
+        return data;
+    }
+
+    @Test(dataProvider = "posts")
+    public void testGetPostById(PostIdsDetail postIdsDetail) {
+       // List<PostIdsDetail> listPostData = ParseDataUtil.getConfigTestObject().getPostIdsDetail();
+    //    for (PostIdsDetail p : listPostData) {
             given()
                     .when()
-                    .get(String.format("%s/%d", Endpoints.POSTS_ENDPOINTS.getDescription(), p.postModel().id()))
+                    .get(String.format("%s/%d", Endpoints.POSTS_ENDPOINTS.getDescription(), postIdsDetail.getPostModel().getId()))
                     .then()
-                    .statusCode(p.statusCode())
+                    .statusCode(postIdsDetail.getStatusCode())
                     .contentType(ContentType.JSON)
-                    .body("title", equalTo(p.postModel().title()));
-        }
+                    .body("title", equalTo(postIdsDetail.getPostModel().getTitle()));
+      //  }
     }
 
     @Test
@@ -63,7 +79,7 @@ public class RestApiTest extends BaseTest {
                 .when()
                 .post(Endpoints.POSTS_ENDPOINTS.getDescription())
                 .then()
-                .statusCode(201)
+                .statusCode(HttpStatus.SC_CREATED)
                 .body("userId", equalTo("1"))
                 .body("title", equalTo("abracadabra"))
                 .body("body", equalTo("abr"))
@@ -71,130 +87,35 @@ public class RestApiTest extends BaseTest {
     }
 
 
-
-
     @Test
     public void testGetAllUsers() {
-
-//        List<UserModel> listUsers = given()
-//                .when()
-//                .get(Endpoints.USERS_ENDPOINTS.getDescription())
-//                .then()
-//                .statusCode(ParseDataUtil.getConfigTestObject().getSuccessStatus())
-//                .contentType(ContentType.JSON)
-//                .body("size()", greaterThan(0))
-//                .extract()
-//                .path("id");
-
         List<UserModel> listUsers = given()
                 .when()
                 .get(Endpoints.USERS_ENDPOINTS.getDescription())
                 .then()
-                .statusCode(ParseDataUtil.getConfigTestObject().getSuccessStatus())
+                .statusCode(HttpStatus.SC_OK)
                 .contentType(ContentType.JSON)
                 .extract()
                 .body()
                 .jsonPath()
                 .getList("", UserModel.class);
-
-        for (int i = 0; i < listUsers.size() - 1; i++) {
-            System.out.println(listUsers.get(i).toString());
-        }
-//            assertThat("Element at index " + i + " should be <= next element",
-//                    listIds.get(i), lessThanOrEqualTo(listIds.get(i + 1)));
-//        }
+        UserModel userTest = ParseDataUtil.getConfigTestObject().getUserModel();
+        Assert.assertTrue(listUsers.contains(userTest));
     }
+    @Test
+    public void testGetUserById() {
 
+        UserModel user = given()
+                .when()
+                .get(String.format("%s/%d", Endpoints.USERS_ENDPOINTS.getDescription(), ParseDataUtil.getConfigTestObject().getUserModel().getId()))
+                .then()
+                .statusCode(HttpStatus.SC_OK)
+                .contentType(ContentType.JSON)
+                .extract()
+                .as(UserModel.class);
+        UserModel userTest = ParseDataUtil.getConfigTestObject().getUserModel();
+        Assert.assertEquals(userTest, user);
+    }
 
 }
 
-
-/*
-  name: Chelsey Dietrich
-  username: Kamren
-  email: Lucio_Hettinger@annie.ca
-  address:
-  street: Skiles Walks
-  suite: Suite 351
-  city: Roscoeview
-  zipcode: 33263
-  geo:
-  lat: -31.8129
-  lng": "62.5342"
-  phone: (254)954-1289,
-  website: demarco.info
-  company:
-  name: Keebler LLC,
-  catchPhrase: User-centric fault-tolerant solution
-  bs: revolutionize end-to-end systems
- */
-
-//  private static final String BASE_URL = ;
-
-//  @BeforeClass
-//    public void setUp() {
-//        // Настройка базового URL для всех запросов
-//     //   RestAssured.baseURI = BASE_URL;
-//
-//        // Создание тестового питомца перед каждым тестом
-//        String petJson = """
-//                {
-//                    "id": 0,
-//                    "category": {
-//                        "id": 1,
-//                        "name": "dogs"
-//                    },
-//                    "name": "Buddy",
-//                    "photoUrls": ["https://example.com/buddy.jpg"],
-//                    "tags": [
-//                        {
-//                            "id": 1,
-//                            "name": "friendly"
-//                        }
-//                    ],
-//                    "status": "available"
-//                }
-//                """;
-//
-//        Response response = RestAssured.given()
-//                .contentType(ContentType.JSON)
-//                .body(petJson)
-//                .post(PET_ENDPOINT);
-//
-//        // Сохраняем ID созданного питомца
-//        petId = response.jsonPath().getLong("id");
-//        System.out.println("Created pet with ID: " + petId);
-//    }
-
-//    @RestApiTest
-//    public void testUpdatePet() {
-//        // Обновление информации о питомце
-//        String updatedPetJson = """
-//                {
-//                    "id": %d,
-//                    "category": {
-//                        "id": 1,
-//                        "name": "dogs"
-//                    },
-//                    "name": "Max",
-//                    "photoUrls": ["https://example.com/max.jpg"],
-//                    "tags": [
-//                        {
-//                            "id": 1,
-//                            "name": "friendly"
-//                        }
-//                    ],
-//                    "status": "sold"
-//                }
-//                """.formatted(petId);
-//
-//        Response response = RestAssured.given()
-//                .contentType(ContentType.JSON)
-//                .body(updatedPetJson)
-//                .put(PET_ENDPOINT);
-//
-//        // Проверки
-//        assertEquals(200, response.getStatusCode(), "Failed to update pet");
-//        assertEquals("Max", response.jsonPath().getString("name"), "Updated pet name mismatch");
-//        assertEquals("sold", response.jsonPath().getString("status"), "Updated pet status mismatch");
-//    }

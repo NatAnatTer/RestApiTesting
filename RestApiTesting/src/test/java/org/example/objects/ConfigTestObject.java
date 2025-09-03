@@ -13,7 +13,7 @@ import java.util.List;
 @AllArgsConstructor
 @NoArgsConstructor
 public class ConfigTestObject {
-    private String uri;
+    private String url;
     private int successStatus;
     private List<PostIdsDetail> postIdsDetail;
     private UserModel userModel;

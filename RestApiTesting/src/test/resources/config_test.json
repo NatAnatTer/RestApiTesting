@@ -1,5 +1,5 @@
 {
-  "uri": "https://jsonplaceholder.typicode.com",
+  "url": "https://jsonplaceholder.typicode.com",
   "successStatus": 200,
   "postIdsDetail": [
     {
@@ -29,8 +29,8 @@
       "city": "Roscoeview",
       "zipcode": "33263",
       "geo": {
-        "lat": "-31.8129",
-        "lng": "62.5342"
+        "lat": -31.8129,
+        "lng": 62.5342
       }
     },
     "phone": "(254)954-1289",

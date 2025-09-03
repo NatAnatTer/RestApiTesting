@@ -1,4 +1,15 @@
 package org.example.model;
 
-public record PostModel(int userId, int id, String title, String body) {
+import lombok.*;
+
+@Getter
+@Setter
+@AllArgsConstructor
+@NoArgsConstructor
+@EqualsAndHashCode
+public class PostModel {
+    private int userId;
+    private int id;
+    private String title;
+    private String body;
 }
