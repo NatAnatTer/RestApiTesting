@@ -5,6 +5,7 @@ import org.apache.http.HttpStatus;
 import org.example.model.UserModel;
 import org.example.objects.Endpoints;
 import org.example.objects.PostIdsDetail;
+import org.example.specifications.Specifications;
 import org.example.util.ParseDataUtil;
 import org.testng.Assert;
 import org.testng.annotations.DataProvider;
@@ -13,6 +14,7 @@ import org.testng.annotations.Test;
 import java.util.List;
 
 import static io.restassured.RestAssured.given;
+import static io.restassured.RestAssured.requestSpecification;
 import static org.hamcrest.MatcherAssert.assertThat;
 import static org.hamcrest.Matchers.*;
 
@@ -21,13 +23,16 @@ public class RestApiTest extends BaseTest {
 
     @Test
     public void testGetAllPosts() {
-        List<Integer> listIds = given()
-                .when()
-                .get(Endpoints.POSTS_ENDPOINTS.getDescription())
-                .then()
-                .statusCode(HttpStatus.SC_OK)
-                .contentType(ContentType.JSON)
-                // .body("size()", greaterThan(0))
+//        List<Integer> listIds = given()
+//                .when()
+//                .get(Endpoints.POSTS_ENDPOINTS.getDescription())
+//                .then()
+//                .statusCode(HttpStatus.SC_OK)
+//                .contentType(ContentType.JSON)
+//                // .body("size()", greaterThan(0))
+//                .extract()
+//                .path("id");
+        List<Integer> listIds = Specifications.requestSpecificationGet(Endpoints.POSTS_ENDPOINTS.getDescription(), HttpStatus.SC_OK, ContentType.JSON)
                 .extract()
                 .path("id");
 
@@ -52,16 +57,17 @@ public class RestApiTest extends BaseTest {
 
     @Test(dataProvider = "posts")
     public void testGetPostById(PostIdsDetail postIdsDetail) {
-       // List<PostIdsDetail> listPostData = ParseDataUtil.getConfigTestObject().getPostIdsDetail();
-    //    for (PostIdsDetail p : listPostData) {
-            given()
-                    .when()
-                    .get(String.format("%s/%d", Endpoints.POSTS_ENDPOINTS.getDescription(), postIdsDetail.getPostModel().getId()))
-                    .then()
-                    .statusCode(postIdsDetail.getStatusCode())
-                    .contentType(ContentType.JSON)
-                    .body("title", equalTo(postIdsDetail.getPostModel().getTitle()));
-      //  }
+        Specifications
+                .requestSpecificationGet(String.format("%s/%d", Endpoints.POSTS_ENDPOINTS.getDescription(), postIdsDetail.getPostModel().getId()), postIdsDetail.getStatusCode(), ContentType.JSON)
+                .body("title", equalTo(postIdsDetail.getPostModel().getTitle()));
+
+//        given()
+//                .when()
+//                .get(String.format("%s/%d", Endpoints.POSTS_ENDPOINTS.getDescription(), postIdsDetail.getPostModel().getId()))
+//                .then()
+//                .statusCode(postIdsDetail.getStatusCode())
+//                .contentType(ContentType.JSON)
+//                .body("title", equalTo(postIdsDetail.getPostModel().getTitle()));
     }
 
     @Test
@@ -72,18 +78,23 @@ public class RestApiTest extends BaseTest {
                   "title": "abracadabra",
                   "body": "abr"
                 }""";
-
-        given()
-                .contentType(ContentType.JSON)
-                .body(requestBody)
-                .when()
-                .post(Endpoints.POSTS_ENDPOINTS.getDescription())
-                .then()
-                .statusCode(HttpStatus.SC_CREATED)
+Specifications.requestSpecificationPost(Endpoints.POSTS_ENDPOINTS.getDescription(), HttpStatus.SC_CREATED, ContentType.JSON, requestBody)
                 .body("userId", equalTo("1"))
                 .body("title", equalTo("abracadabra"))
                 .body("body", equalTo("abr"))
                 .body("id", notNullValue());
+
+//        given()
+//                .contentType(ContentType.JSON)
+//                .body(requestBody)
+//                .when()
+//                .post(Endpoints.POSTS_ENDPOINTS.getDescription())
+//                .then()
+//                .statusCode(HttpStatus.SC_CREATED)
+//                .body("userId", equalTo("1"))
+//                .body("title", equalTo("abracadabra"))
+//                .body("body", equalTo("abr"))
+//                .body("id", notNullValue());
     }
 
 
@@ -102,6 +113,7 @@ public class RestApiTest extends BaseTest {
         UserModel userTest = ParseDataUtil.getConfigTestObject().getUserModel();
         Assert.assertTrue(listUsers.contains(userTest));
     }
+
     @Test
     public void testGetUserById() {
 

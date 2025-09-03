@@ -1,6 +1,5 @@
 {
   "url": "https://jsonplaceholder.typicode.com",
-  "successStatus": 200,
   "postIdsDetail": [
     {
       "id": 99,

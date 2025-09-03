@@ -1,20 +1,38 @@
 package org.example.specifications;
 
-import io.restassured.builder.RequestSpecBuilder;
-import io.restassured.specification.RequestSpecification;
-import org.example.util.ParseDataUtil;
+import io.restassured.http.ContentType;
+import io.restassured.response.ValidatableResponse;
+import org.apache.http.HttpStatus;
+import org.example.objects.Endpoints;
 
-import static io.restassured.http.ContentType.JSON;
+import static io.restassured.RestAssured.given;
 
 public class Specifications {
 
-    public static RequestSpecification requestSpecification() {
-        return new RequestSpecBuilder()
-                .setBaseUri(ParseDataUtil.getConfigTestObject().getUrl())
-                .setContentType(JSON)
-                .setAccept(JSON)
-                .build();
+    public static ValidatableResponse requestSpecificationGet(String endpoint, int statusCode, ContentType contentType) {
+        return
+                given()
+                        .when()
+                        .get(endpoint)
+                        .then()
+                        .statusCode(statusCode)
+                        .contentType(contentType);
     }
+
+    public static ValidatableResponse requestSpecificationPost(String endpoint, int statusCode, ContentType contentType, String requestBody) {
+        return given()
+                .contentType(contentType)
+                .body(requestBody)
+                .when()
+                .post(endpoint)
+                .then()
+                .statusCode(statusCode);
+    }
+
+
+}
+
+
 //
 //    public static ResponseSpecification responseSpecificationScOk() {
 //        return new ResponseSpecBuilder()
@@ -50,4 +68,3 @@ public class Specifications {
                    .body("job", Matchers.is("leader"));//---> Проверка Body по key и value в json
     }
      */
-}
