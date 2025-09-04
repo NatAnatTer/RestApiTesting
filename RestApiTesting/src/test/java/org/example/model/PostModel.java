@@ -12,4 +12,5 @@ public class PostModel {
     private int id;
     private String title;
     private String body;
+
 }

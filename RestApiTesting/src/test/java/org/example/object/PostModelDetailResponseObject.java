@@ -3,6 +3,8 @@ package org.example.object;
 import lombok.*;
 import org.example.model.PostModel;
 
+import java.util.List;
+
 
 @Getter
 @Setter
@@ -12,6 +14,6 @@ import org.example.model.PostModel;
 public class PostModelDetailResponseObject {
     private String contentType;
     private int statusCode;
-    private PostModel postModel;
+    private List<PostModel> postModel;
     private String responseBody;
 }
