@@ -1,10 +1,8 @@
 package org.example.object;
 
-import io.restassured.http.ContentType;
 import lombok.*;
 import org.example.model.PostModel;
 
-import java.util.List;
 
 @Getter
 @Setter
@@ -12,7 +10,8 @@ import java.util.List;
 @NoArgsConstructor
 @EqualsAndHashCode
 public class PostModelDetailResponseObject {
-    private ContentType contentType;
+    private String contentType;
     private int statusCode;
-    private List<PostModel> postModel;
+    private PostModel postModel;
+    private String responseBody;
 }

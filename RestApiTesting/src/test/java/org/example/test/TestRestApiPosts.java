@@ -9,6 +9,7 @@ import org.example.model.PostModel;
 import org.example.object.ConfigTestObject;
 import org.example.object.Endpoints;
 import org.example.object.PostIdsDetail;
+import org.example.object.PostModelDetailResponseObject;
 import org.example.specification.Specifications;
 import org.example.util.LoggerUtil;
 import org.example.util.ParseDataUtil;
@@ -38,39 +39,24 @@ public class TestRestApiPosts extends BaseTest {
         Assert.assertTrue(PostUtil.checkIfListElementsInOrder(postsApi.getAllPosts()), "Коллекция не отсортирована");
     }
 
-//    @DataProvider(name = "posts")
-//    public Object[][] getData() {
-//        logger.info("Получаем лист объектов PostIdsDetail для запуска тестов");
-//        List<PostIdsDetail> listPostData = ParseDataUtil.getConfigTestObject().getPostIdsDetail();
-//        int lengthArray = listPostData.size();
-//        Object[][] data = new Object[lengthArray][1];
-//        for (int i = 0; i < lengthArray; i++) {
-//            int j = 0;
-//            data[i][j] = listPostData.get(i);
-//        }
-//        return data;
-//    }
-
     @Test
     public void testGetExistPostById() {
-        logger.info("Шаг 2 и 3. Проверка получения сообщений по id");
+        logger.info("Шаг 2. Проверка получения сообщений по существующему id");
         int id = configTestObject.getPostIdsDetail().getId();
-        PostModel post = postsApi.getPostById(id);
-        Assert.assertEquals(post.getUserId(), configTestObject.getPostIdsDetail().getUserId(), "not equals");
-//        Specifications
-//                .requestSpecificationGet(String.format("%s/%d", Endpoints.POSTS_ENDPOINTS.getDescription(), postIdsDetail.getPostModel().getId()), postIdsDetail.getStatusCode(), ContentType.JSON)
-//                .body("title", equalTo(postIdsDetail.getPostModel().getTitle()));
+        PostModelDetailResponseObject post = postsApi.getPostById(id);
+        Assert.assertEquals(post.getPostModel().getUserId(), configTestObject.getPostIdsDetail().getUserId(), "users not equals");
+        Assert.assertEquals(post.getStatusCode(), (HttpStatus.SC_OK), "Http status is different from test");
+        Assert.assertNotNull(post.getPostModel().getBody(), "body not null");
+        Assert.assertNotNull(post.getPostModel().getTitle(), "title not null");
     }
 
-     @Test
+    @Test
     public void testGetNonExistPostById() {
+        logger.info("Шаг 3. Проверка получения сообщений по несуществующему id");
         int id = configTestObject.getIdNonExistPost();
-        PostModel post = postsApi.getPostById(id);
-        Assert.assertNull(post.getBody(),"not null");
-//        logger.info("Шаг 2 и 3. Проверка получения сообщений по id");
-//        Specifications
-//                .requestSpecificationGet(String.format("%s/%d", Endpoints.POSTS_ENDPOINTS.getDescription(), postIdsDetail.getPostModel().getId()), postIdsDetail.getStatusCode(), ContentType.JSON)
-//                .body("title", equalTo(postIdsDetail.getPostModel().getTitle()));
+        PostModelDetailResponseObject post = postsApi.getPostById(id);
+        Assert.assertEquals(post.getStatusCode(), (HttpStatus.SC_NOT_FOUND), "Http status is different from test");
+        Assert.assertEquals(post.getResponseBody(), "{}", "not null");
     }
 
     @DataProvider(name = "testPOSTPostData")

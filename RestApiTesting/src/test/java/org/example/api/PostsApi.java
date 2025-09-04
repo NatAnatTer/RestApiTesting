@@ -3,6 +3,7 @@ package org.example.api;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.http.ContentType;
+import io.restassured.response.Response;
 import io.restassured.response.ValidatableResponse;
 import org.apache.http.HttpStatus;
 import org.example.model.PostModel;
@@ -13,6 +14,7 @@ import org.example.object.PostModelDetailResponseObject;
 import org.example.util.LoggerUtil;
 import org.slf4j.Logger;
 
+import java.util.Collections;
 import java.util.List;
 
 import static io.restassured.RestAssured.given;
@@ -29,24 +31,43 @@ public class PostsApi extends BaseApi {
                 .statusCode(HttpStatus.SC_OK)
                 .contentType(ContentType.JSON)
                 .extract()
+      //          .response();
+       // return new List<PostModelDetailResponseObject(response.contentType(), response.statusCode(), response.as(PostModel.class));
                 .body()
                 .jsonPath()
                 .getList("", PostModel.class);
+
+        //List<User> usersList = response.jsonPath().getList("", User.class);
     }
 
-    public PostModel getPostById(int id) {
+    public PostModelDetailResponseObject getPostById(int id) {
         logger.info("Отправляем Get запрос");
         String endpointId = String.format("%s/%d", endpoint, id);
 //return null;
-        return get(endpointId)
+     Response response = get(endpointId)
                 .then()
            //     .statusCode(HttpStatus.SC_OK)
-                .contentType(ContentType.JSON)
+               // .contentType(ContentType.JSON)
                 .extract()
+                .response();
+        return new PostModelDetailResponseObject(response.contentType(), response.statusCode(), response.as(PostModel.class), response.getBody().asString());
               //  .body()
                // .jsonPath()
-                .as(PostModel.class);
+            //    .as(PostModel.class);
     }
+
+//    public PostModelDetailResponseObject getPostByIdExperiment(int id) {
+//        logger.info("Отправляем Get запрос");
+//        String endpointId = String.format("%s/%d", endpoint, id);
+////return null;
+// Response response = get(endpointId)
+//                .then()
+//                //     .statusCode(HttpStatus.SC_OK)
+//               // .contentType(ContentType.JSON)
+//                .extract()
+//                .response();
+//        return new PostModelDetailResponseObject(response.contentType(), response.statusCode(), response.as(PostModel.class));
+  //  }
 
 //    public ValidatableResponse getAllPosts() {
 //        logger.info("Отправляем Get запрос");
