@@ -6,7 +6,6 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.example.model.UserModel;
 
-import java.util.List;
 
 @Getter
 @Setter
@@ -14,6 +13,7 @@ import java.util.List;
 @NoArgsConstructor
 public class ConfigTestObject {
     private String url;
-    private List<PostIdsDetail> postIdsDetail;
+    private PostIdsDetail postIdsDetail;
+    private int idNonExistPost;
     private UserModel userModel;
 }

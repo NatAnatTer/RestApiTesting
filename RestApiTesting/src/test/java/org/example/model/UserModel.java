@@ -15,6 +15,4 @@ public class UserModel {
     private String phone;
     private String website;
     private Company company;
-
-
 }

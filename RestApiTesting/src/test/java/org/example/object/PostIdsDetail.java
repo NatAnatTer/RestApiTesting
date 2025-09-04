@@ -1,7 +1,6 @@
 package org.example.object;
 
 import lombok.*;
-import org.example.model.PostModel;
 
 @Getter
 @Setter
@@ -10,6 +9,5 @@ import org.example.model.PostModel;
 @EqualsAndHashCode
 public class PostIdsDetail {
     private int id;
-    private int statusCode;
-    private PostModel postModel;
+    private int userId;
 }
