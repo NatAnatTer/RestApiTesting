@@ -11,7 +11,7 @@ public class PostUtil {
 
     public static PostModel generateObject(int userId) {
         logger.info("Создаем случайным образом объект PostModel");
-        return new PostModel(userId, userId, RandomGenerator.getRandomText(8), RandomGenerator.getRandomText(10));
+        return new PostModel(userId, null, RandomGenerator.getRandomText(8), RandomGenerator.getRandomText(10));
     }
 
     public static Boolean checkIfListElementsInOrder(List<PostModel> listPosts) {

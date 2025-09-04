@@ -2,9 +2,9 @@ package org.example.test;
 
 import io.restassured.http.ContentType;
 import org.apache.http.HttpStatus;
+import org.example.api.UserApi;
 import org.example.model.UserModel;
-import org.example.object.Endpoints;
-import org.example.specification.Specifications;
+import org.example.object.UserModelDetailObject;
 import org.example.util.LoggerUtil;
 import org.example.util.ParseDataUtil;
 import org.example.util.TestInvokedMethodListenerUtil;
@@ -13,34 +13,29 @@ import org.testng.Assert;
 import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
 
-import java.util.List;
-
 @Listeners(TestInvokedMethodListenerUtil.class)
 @Test
 public class TestRestApiUsers extends BaseTest {
     private static final Logger logger = LoggerUtil.getLogger(TestRestApiUsers.class);
+    private final UserApi userApi = new UserApi();
 
     @Test
     public void testGetAllUsers() {
         logger.info("Шаг 5. Проверка получения всех пользователей");
-        List<UserModel> listUsers = Specifications.requestSpecificationGet(Endpoints.USERS_ENDPOINTS.getDescription(), HttpStatus.SC_OK, ContentType.JSON)
-                .extract()
-                .body()
-                .jsonPath()
-                .getList("", UserModel.class);
+        UserModelDetailObject listUser = userApi.getAllUsers();
+        Assert.assertEquals(listUser.getStatusCode(), HttpStatus.SC_OK, "Http status is different from test");
         UserModel userTest = ParseDataUtil.getConfigTestObject().getUserModel();
         logger.info("Проверка: полученный список создержит тестовый объект");
-        Assert.assertTrue(listUsers.contains(userTest));
+        Assert.assertTrue(listUser.getUserModels().contains(userTest), "notContains");
+        Assert.assertEquals(listUser.getContentType(), ContentType.JSON.withCharset("utf-8"), "Http status is different from test");
     }
 
     @Test
     public void testGetUserById() {
         logger.info("Шаг 6. Проверка получения пользователя по id");
-        UserModel user = Specifications.requestSpecificationGet(String.format("%s/%d", Endpoints.USERS_ENDPOINTS.getDescription(), ParseDataUtil.getConfigTestObject().getUserModel().getId()), HttpStatus.SC_OK, ContentType.JSON)
-                .extract()
-                .as(UserModel.class);
+        UserModelDetailObject user = userApi.getUserById(ParseDataUtil.getConfigTestObject().getUserModel().getId());
         UserModel userTest = ParseDataUtil.getConfigTestObject().getUserModel();
         logger.info("Проверка: запрос вернул тестового вполльзователя");
-        Assert.assertEquals(userTest, user);
+        Assert.assertEquals(userTest, user.getUserModels().get(0), "not equals");
     }
 }

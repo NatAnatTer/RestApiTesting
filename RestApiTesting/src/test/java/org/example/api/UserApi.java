@@ -1,43 +1,38 @@
 package org.example.api;
 
-import io.restassured.http.ContentType;
-import io.restassured.response.ValidatableResponse;
-import org.apache.http.HttpStatus;
+import io.restassured.response.Response;
+import org.example.model.PostModel;
 import org.example.model.UserModel;
 import org.example.object.Endpoints;
+import org.example.object.UserModelDetailObject;
 import org.example.util.LoggerUtil;
 import org.slf4j.Logger;
 
-import static io.restassured.RestAssured.given;
+import java.util.Collections;
+
 
 public class UserApi extends BaseApi {
     private static final Logger logger = LoggerUtil.getLogger(UserApi.class);
     private final String endpoint = Endpoints.USERS_ENDPOINTS.getDescription();
 
-    public ValidatableResponse getAllUsers() {
+    public UserModelDetailObject getAllUsers() {
         logger.info("Отправляем Get запрос");
-        return
-                given()
-                        .log()
-                        .all()
-                        .when()
-                        .get(endpoint)
-                        .then()
-                        .statusCode(HttpStatus.SC_OK)
-                        .contentType(ContentType.JSON);
-    }
 
-//    public ValidatableResponse postUser(UserModel userModel) {
-//        logger.info("Отправляем POST запрос");
-//        String requestBody = getRequestBody(userModel);
-//        return given()
-//                .log()
-//                .all()
-//                .contentType(ContentType.JSON)
-//                .body(requestBody)
-//                .when()
-//                .post(endpoint)
-//                .then()
-//                .statusCode(HttpStatus.SC_CREATED);
-//    }
+        Response response = get(endpoint)
+                .then()
+                .extract()
+                .response();
+        return new UserModelDetailObject(
+                response.statusCode(), response.contentType(), response.jsonPath().getList("", UserModel.class));
+    }
+    public UserModelDetailObject getUserById(int id) {
+        logger.info("Отправляем Get запрос");
+        String endpointId = String.format("%s/%d", endpoint, id);
+        Response response = get(endpointId)
+                .then()
+                .extract()
+                .response();
+        return new UserModelDetailObject(
+                response.statusCode(), response.contentType(), Collections.singletonList(response.as(UserModel.class)));
+    }
 }

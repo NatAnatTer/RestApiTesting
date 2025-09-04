@@ -5,13 +5,12 @@ import org.example.model.PostModel;
 
 import java.util.List;
 
-
 @Getter
 @Setter
 @AllArgsConstructor
 @NoArgsConstructor
 @EqualsAndHashCode
-public class PostModelDetailResponseObject {
+public class PostModelDetailObject {
     private String contentType;
     private int statusCode;
     private List<PostModel> postModel;
