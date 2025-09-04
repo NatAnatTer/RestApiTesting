@@ -29,7 +29,7 @@ public class TestRestApiUsers extends BaseTest {
         Assert.assertEquals(listUser.getContentType(), ContentType.JSON.withCharset("utf-8"), "Http status is different from test");
         logger.info("получаем информацию о пользователе из тестовых данных");
         UserModel userTest = ParseDataUtil.getConfigTestObject().getUserModel();
-        logger.info("Проверка: полученный список создержит тестовый объект");
+        logger.info("Проверка: полученный список содержит тестовый объект");
         Assert.assertTrue(listUser.getUserModels().contains(userTest), "notContains");
     }
 

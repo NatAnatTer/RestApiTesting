@@ -4,7 +4,6 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
-import org.apache.http.HttpStatus;
 import org.example.model.PostModel;
 import org.example.object.Endpoints;
 import org.example.object.PostModelDetailObject;
@@ -14,37 +13,35 @@ import org.slf4j.Logger;
 
 import java.util.*;
 
-import static io.restassured.RestAssured.given;
-
 public class PostsApi extends BaseApi {
     private static final Logger logger = LoggerUtil.getLogger(PostsApi.class);
     private final String endpoint = Endpoints.POSTS_ENDPOINTS.getDescription();
     private final ObjectMapper objectMapper = new ObjectMapper();
 
     public PostModelDetailObject getAllPosts() {
-        logger.info("Отправляем Get запрос");
+        logger.info("Отправляем Get запрос для получения всех posts");
         Response response = get(endpoint)
                 .then()
                 .extract()
                 .response();
-        PostModelDetailObject list = new PostModelDetailObject(response.contentType(),
+        return new PostModelDetailObject(response.contentType(),
                 response.statusCode(), response.jsonPath().getList("", PostModel.class), response.getBody().asString());
-        return list;
     }
 
     public PostModelDetailObject getPostById(int id) {
-        logger.info("Отправляем Get запрос");
+        logger.info("Отправляем Get запрос для получения post по его id");
         String endpointId = String.format("%s/%d", endpoint, id);
         Response response = get(endpointId)
                 .then()
                 .extract()
                 .response();
-        return new PostModelDetailObject(response.contentType(), response.statusCode(), Collections.singletonList(response.as(PostModel.class)), response.getBody().asString());
+        return new PostModelDetailObject(response.contentType(),
+                response.statusCode(), Collections.singletonList(response.as(PostModel.class)), response.getBody().asString());
     }
 
     public PostModelDetailObject postPosts(PostModel postModel) {
-        logger.info("Отправляем POST запрос");
-        String requestBody = null;
+        logger.info("Отправляем POST запрос для создания post");
+        String requestBody;
         try {
             logger.info("Создание JSON объекта для отправки");
             requestBody = objectMapper.writeValueAsString(postModel);
@@ -53,18 +50,12 @@ public class PostsApi extends BaseApi {
             System.out.printf("Ошибка при создании JSON объекта PostModel: %s%n", e);
             throw new IllegalArgumentException(e);
         }
-        Response response = given()
-                .log()
-                .all()
-                .contentType(ContentType.JSON)
-                .body(requestBody)
-                .when()
-                .post(endpoint)
+        Response response = post(endpoint, requestBody, ContentType.JSON)
                 .then()
-                .statusCode(HttpStatus.SC_CREATED)
                 .extract()
                 .response();
-        return new PostModelDetailObject(response.contentType(), response.statusCode(), Collections.singletonList(response.as(PostModel.class)), response.getBody().asString());
+        return new PostModelDetailObject(response.contentType(),
+                response.statusCode(), Collections.singletonList(response.as(PostModel.class)), response.getBody().asString());
     }
 
     public PostModel createPost() {

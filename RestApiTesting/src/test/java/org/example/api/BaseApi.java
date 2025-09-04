@@ -11,7 +11,8 @@ public abstract class BaseApi {
     private static final Logger logger = LoggerUtil.getLogger(BaseApi.class);
 
     public Response get(String endpoint) {
-        return  given()
+        logger.info("Выполняется get запрос");
+        return given()
                 .log()
                 .all()
                 .when()
@@ -19,6 +20,7 @@ public abstract class BaseApi {
     }
 
     public Response post(String endpoint, String requestBody, ContentType contentType) {
+        logger.info("Выполняется post запрос");
         return given()
                 .log()
                 .all()
