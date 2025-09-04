@@ -24,7 +24,7 @@ public class TestRestApiPosts extends BaseTest {
 
     @Test
     public void testGetAllPosts() {
-        logger.info("Шаг 5. Проверка получения всех польщователей");
+        logger.info("Шаг 1. Проверка получения всех сообщений");
         PostModelDetailObject listPosts = postsApi.getAllPosts();
         Assert.assertEquals(listPosts.getStatusCode(), HttpStatus.SC_OK, "Http status is different from test");
         Assert.assertEquals(postsApi.getAllPosts().getContentType(), ContentType.JSON.withCharset("utf-8"), "Http status is different from test");

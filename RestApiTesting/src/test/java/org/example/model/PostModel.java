@@ -24,9 +24,10 @@ public class PostModel {
         }
         PostModel post = (PostModel) obj;
         return Objects.equals(this.userId, post.userId)
-                && Objects.equals(this.title, post.title) && Objects.equals(this.body, post.body) && (this.id == null || post.id == null || this.id.equals(post.id));
+                && Objects.equals(this.title, post.title)
+                && Objects.equals(this.body, post.body)
+                && (this.id == null || post.id == null || this.id.equals(post.id));
     }
-//    (this.id == null || post.id == null ? true : this.id.equals(post.id)
 
     @Override
     public int hashCode() {
