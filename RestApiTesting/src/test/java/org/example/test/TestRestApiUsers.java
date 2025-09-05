@@ -4,7 +4,7 @@ import io.restassured.http.ContentType;
 import org.apache.http.HttpStatus;
 import org.example.api.UserApi;
 import org.example.model.UserModel;
-import org.example.object.UserModelDetailObject;
+import org.example.object.ApiResponse;
 import org.example.util.LoggerUtil;
 import org.example.util.ParseDataUtil;
 import org.example.util.TestInvokedMethodListenerUtil;
@@ -22,7 +22,7 @@ public class TestRestApiUsers extends BaseTest {
     @Test
     public void testGetAllUsers() {
         logger.info("Шаг 5. Проверка получения всех пользователей");
-        UserModelDetailObject listUser = userApi.getAllUsers();
+        ApiResponse<UserModel> listUser = userApi.getAllUsers();
         logger.info("Проверка: код состояния 200");
         Assert.assertEquals(listUser.getStatusCode(), HttpStatus.SC_OK, "Http status is different from test");
         logger.info("Список в теле ответа — json.");
@@ -30,18 +30,18 @@ public class TestRestApiUsers extends BaseTest {
         logger.info("получаем информацию о пользователе из тестовых данных");
         UserModel userTest = ParseDataUtil.getConfigTestObject().getUserModel();
         logger.info("Проверка: полученный список содержит тестовый объект");
-        Assert.assertTrue(listUser.getUserModels().contains(userTest), "notContains");
+        Assert.assertTrue(listUser.getModel().contains(userTest), "notContains");
     }
 
     @Test
     public void testGetUserById() {
         logger.info("Шаг 6. Проверка получения пользователя по id");
-        UserModelDetailObject user = userApi.getUserById(ParseDataUtil.getConfigTestObject().getUserModel().getId());
+        ApiResponse<UserModel> user = userApi.getUserById(ParseDataUtil.getConfigTestObject().getUserModel().getId());
         logger.info("получаем информацию о пользователе из тестовых данных");
         UserModel userTest = ParseDataUtil.getConfigTestObject().getUserModel();
         logger.info("Проверка: код состояния 200");
         Assert.assertEquals(user.getStatusCode(), HttpStatus.SC_OK, "Http status is different from test");
         logger.info("Проверка: запрос вернул тестового вполльзователя");
-        Assert.assertEquals(userTest, user.getUserModels().get(0), "not equals");
+        Assert.assertEquals(userTest, user.getModel().get(0), "not equals");
     }
 }
