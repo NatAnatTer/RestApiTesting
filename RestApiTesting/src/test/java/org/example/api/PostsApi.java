@@ -5,8 +5,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import io.restassured.http.ContentType;
 import io.restassured.response.Response;
 import org.example.model.PostModel;
+import org.example.object.ApiResponse;
 import org.example.object.Endpoints;
-import org.example.object.PostModelDetailObject;
 import org.example.util.LoggerUtil;
 import org.example.util.PostUtil;
 import org.slf4j.Logger;
@@ -18,30 +18,28 @@ public class PostsApi extends BaseApi {
     private final String endpoint = Endpoints.POSTS_ENDPOINTS.getDescription();
     private final ObjectMapper objectMapper = new ObjectMapper();
 
-    public PostModelDetailObject getAllPosts() {
+    public ApiResponse<PostModel> getAllPosts() {
         logger.info("Отправляем Get запрос для получения всех posts");
         Response response = get(endpoint)
                 .then()
                 .extract()
                 .response();
-        return new PostModelDetailObject(response.contentType(),
+      return   new ApiResponse<>(response.contentType(),
                 response.statusCode(), response.jsonPath().getList("", PostModel.class), response.getBody().asString());
     }
 
-    public PostModelDetailObject getPostById(int id) {
+    public ApiResponse<PostModel> getPostById(int id) {
         logger.info("Отправляем Get запрос для получения post по его id");
         String endpointId = String.format("%s/%d", endpoint, id);
         Response response = get(endpointId)
                 .then()
                 .extract()
                 .response();
-//        new ApiResponse<PostModel>(response.contentType(),
-//                response.statusCode(), Collections.singletonList(response.as(PostModel.class)), response.getBody().asString());
-        return new PostModelDetailObject(response.contentType(),
+     return    new ApiResponse<>(response.contentType(),
                 response.statusCode(), Collections.singletonList(response.as(PostModel.class)), response.getBody().asString());
     }
 
-    public PostModelDetailObject postPosts(PostModel postModel) throws JsonProcessingException {
+    public ApiResponse<PostModel> postPosts(PostModel postModel) throws JsonProcessingException {
         logger.info("Отправляем POST запрос для создания post");
         String requestBody;
 
@@ -51,7 +49,7 @@ public class PostsApi extends BaseApi {
                 .then()
                 .extract()
                 .response();
-        return new PostModelDetailObject(response.contentType(),
+       return new ApiResponse<>(response.contentType(),
                 response.statusCode(), Collections.singletonList(response.as(PostModel.class)), response.getBody().asString());
     }
 

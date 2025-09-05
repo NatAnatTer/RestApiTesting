@@ -10,8 +10,8 @@ import java.util.List;
 @NoArgsConstructor
 @EqualsAndHashCode
 public class ApiResponse<T> {
-    private int statusCode;
     private String contentType;
+    private int statusCode;
     private List<T> model;
     private String responseBody;
 }
