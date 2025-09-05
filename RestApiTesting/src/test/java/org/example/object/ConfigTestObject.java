@@ -6,7 +6,6 @@ import lombok.NoArgsConstructor;
 import lombok.Setter;
 import org.example.model.UserModel;
 
-
 @Getter
 @Setter
 @AllArgsConstructor
@@ -15,5 +14,8 @@ public class ConfigTestObject {
     private String url;
     private PostIdsDetail postIdsDetail;
     private int idNonExistPost;
+    private int countOfCharTitle;
+    private int countOfCharBody;
+    private int userIdForNewPost;
     private UserModel userModel;
 }

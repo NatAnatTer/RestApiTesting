@@ -6,6 +6,9 @@
       "userId": 10
     },
   "idNonExistPost": 150,
+  "countOfCharTitle": 8,
+  "countOfCharBody": 10,
+  "userIdForNewPost": 1,
   "userModel": {
     "id": 5,
     "name": "Chelsey Dietrich",

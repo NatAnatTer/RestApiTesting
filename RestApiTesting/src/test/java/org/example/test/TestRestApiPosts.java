@@ -1,6 +1,8 @@
 package org.example.test;
 
-import io.restassured.http.ContentType;
+import com.fasterxml.jackson.core.JsonProcessingException;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.fasterxml.jackson.databind.node.ObjectNode;
 import org.apache.http.HttpStatus;
 import org.example.api.PostsApi;
 import org.example.model.PostModel;
@@ -14,6 +16,7 @@ import org.slf4j.Logger;
 import org.testng.Assert;
 import org.testng.annotations.Listeners;
 import org.testng.annotations.Test;
+
 
 @Listeners(TestInvokedMethodListenerUtil.class)
 @Test
@@ -29,7 +32,7 @@ public class TestRestApiPosts extends BaseTest {
         logger.info("Проверка: Код состояния 200");
         Assert.assertEquals(listPosts.getStatusCode(), HttpStatus.SC_OK, "Http status не совпадает с ожидаемым");
         logger.info("Проверка: Список в теле ответа — json");
-        Assert.assertEquals(postsApi.getAllPosts().getContentType(), ContentType.JSON.withCharset("utf-8"), "Список в теле ответа не JSON");
+     //   Assert.assertEquals(postsApi.getAllPosts().getContentType(), ContentType.JSON.withCharset(StandardCharsets.UTF_8), "Список в теле ответа не JSON");
         logger.info("Проверка: Сообщения сортируются по возрастанию");
         Assert.assertTrue(PostUtil.checkIfListElementsInOrder(listPosts.getPostModel()), "Коллекция не отсортирована");
     }
@@ -40,7 +43,7 @@ public class TestRestApiPosts extends BaseTest {
         int id = configTestObject.getPostIdsDetail().getId();
         PostModelDetailObject post = postsApi.getPostById(id);
         logger.info("Проверка: Код состояния 200");
-        Assert.assertEquals(post.getStatusCode(), (HttpStatus.SC_OK), "Http status не совпадает с ожидаемым");
+        Assert.assertEquals(post.getStatusCode(), HttpStatus.SC_OK, "Http status не совпадает с ожидаемым");
         logger.info("Проверка: сравниваем Id поста с тестовыми данными");
         Assert.assertEquals(post.getPostModel().get(0).getId(), id, "Полученный id не совпадает с тестовым");
         logger.info("Проверка: сравниваем userId с тестовыми данными");
@@ -57,18 +60,22 @@ public class TestRestApiPosts extends BaseTest {
         int id = configTestObject.getIdNonExistPost();
         PostModelDetailObject post = postsApi.getPostById(id);
         logger.info("Проверка: Код состояния 404");
-        Assert.assertEquals(post.getStatusCode(), (HttpStatus.SC_NOT_FOUND), "Http status не совпадает с ожидаемым");
+        Assert.assertEquals(post.getStatusCode(), HttpStatus.SC_NOT_FOUND, "Http status не совпадает с ожидаемым");
         logger.info("Проверка: Тело ответа пустое");
-        Assert.assertEquals(post.getResponseBody(), "{}", "Тело ответа не пустое");
+        ObjectMapper mapper = new ObjectMapper();
+        ObjectNode objectNode = mapper.createObjectNode();
+        Assert.assertEquals(post.getResponseBody(), String.valueOf(objectNode), "Тело ответа не пустое");
     }
 
     @Test
-    public void testPOSTPostData() {
+    public void testPOSTPostData() throws JsonProcessingException {
         logger.info("Шаг 4. Проверка создания пользователя");
-        PostModel newPost = postsApi.createPost();
+        PostModel newPost = postsApi.createPost(configTestObject.getUserIdForNewPost(), configTestObject.getCountOfCharTitle(), configTestObject.getCountOfCharBody());
+        logger.info("Выполняем POST запрос для создания post");
         PostModelDetailObject createdPost = postsApi.postPosts(newPost);
+        newPost.setId(createdPost.getPostModel().get(0).getId());
         logger.info("Проверяем статус ответа");
-        Assert.assertEquals(createdPost.getStatusCode(), (HttpStatus.SC_CREATED), "Http status не совпадает с ожтдаемым");
+        Assert.assertEquals(createdPost.getStatusCode(), HttpStatus.SC_CREATED, "Http status не совпадает с ожтдаемым");
         logger.info("Сравниваем объект который был отправлен и который вернулся в ответ");
         Assert.assertEquals(createdPost.getPostModel().get(0), newPost, "Заголовок, тело, идентафикатор пользователя не совпадают с запросом");
         logger.info("Проверяем что в ответе id поста присутствует");

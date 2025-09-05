@@ -9,9 +9,9 @@ import java.util.stream.IntStream;
 public class PostUtil {
     private static final Logger logger = LoggerUtil.getLogger(PostUtil.class);
 
-    public static PostModel generateObject(int userId) {
+    public static PostModel generateObject(int userId, int countOfTitle, int countOfBody) {
         logger.info("Создаем случайным образом объект PostModel");
-        return new PostModel(userId, null, RandomGenerator.getRandomText(8), RandomGenerator.getRandomText(10));
+        return new PostModel(userId, null, RandomGenerator.getRandomText(countOfTitle), RandomGenerator.getRandomText(countOfBody));
     }
 
     public static Boolean checkIfListElementsInOrder(List<PostModel> listPosts) {

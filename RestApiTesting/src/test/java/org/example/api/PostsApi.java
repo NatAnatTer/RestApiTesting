@@ -35,21 +35,18 @@ public class PostsApi extends BaseApi {
                 .then()
                 .extract()
                 .response();
+//        new ApiResponse<PostModel>(response.contentType(),
+//                response.statusCode(), Collections.singletonList(response.as(PostModel.class)), response.getBody().asString());
         return new PostModelDetailObject(response.contentType(),
                 response.statusCode(), Collections.singletonList(response.as(PostModel.class)), response.getBody().asString());
     }
 
-    public PostModelDetailObject postPosts(PostModel postModel) {
+    public PostModelDetailObject postPosts(PostModel postModel) throws JsonProcessingException {
         logger.info("Отправляем POST запрос для создания post");
         String requestBody;
-        try {
+
             logger.info("Создание JSON объекта для отправки");
             requestBody = objectMapper.writeValueAsString(postModel);
-        } catch (JsonProcessingException e) {
-            logger.error("Ошибка при создании JSON объекта PostModel: %s%n", e);
-            System.out.printf("Ошибка при создании JSON объекта PostModel: %s%n", e);
-            throw new IllegalArgumentException(e);
-        }
         Response response = post(endpoint, requestBody, ContentType.JSON)
                 .then()
                 .extract()
@@ -58,7 +55,7 @@ public class PostsApi extends BaseApi {
                 response.statusCode(), Collections.singletonList(response.as(PostModel.class)), response.getBody().asString());
     }
 
-    public PostModel createPost() {
-        return PostUtil.generateObject(1);
+    public PostModel createPost(int userId, int titleCountChar, int bodyCountChar) {
+        return PostUtil.generateObject(userId, titleCountChar, bodyCountChar);
     }
 }
